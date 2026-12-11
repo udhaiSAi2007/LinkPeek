@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkPeek — Safe URL Preview</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav"><div class="brand"><span class="brand-icon">↗</span> LinkPeek</div><span class="nav-note">SAFE LINK INTELLIGENCE</span></nav>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> PREVIEW BEFORE YOU CLICK</div>
+      <h1>See where a link<br><span>really takes you.</span></h1>
+      <p class="intro">Inspect a webpage's public metadata and check for common phishing indicators — without opening it in your browser.</p>
+      <form method="post" class="search" autocomplete="off">
+        <span class="link-symbol">⌁</span>
+        <input type="url" name="url" placeholder="Paste a link, e.g. https://example.com" value="{{ submitted }}" required>
+        <button type="submit">Preview link <span>→</span></button>
+      </form>
+      <p class="hint">Try the example: <button class="sample" type="button" onclick="document.querySelector('input[name=url]').value='https://example.com'">https://example.com</button></p>
+      {% if error %}<div class="error"><strong>Preview stopped:</strong> {{ error }}</div>{% endif %}
+    </section>
+
+    {% if result %}
+    <section class="results">
+      <div class="section-head"><div><div class="eyebrow">SCAN RESULTS</div><h2>Link intelligence</h2></div><span class="risk {{ result.level }}">{{ result.label }}</span></div>
+      <div class="grid">
+        <article class="preview-card">
+          <div class="card-top"><span>PAGE PREVIEW</span><span class="lock">{{ "HTTPS" if result.https else "HTTP" }}</span></div>
+          {% if result.image %}<img class="og-image" src="{{ result.image }}" alt="Page preview image" referrerpolicy="no-referrer" onerror="this.style.display='none'">{% else %}<div class="image-placeholder">↗</div>{% endif %}
+          <div class="preview-content"><div class="domain">{{ result.domain }}</div><h3>{{ result.title }}</h3><p>{{ result.description }}</p><div class="destination">{{ result.final_url }}</div></div>
+        </article>
+        <article class="analysis-card">
+          <div class="card-top"><span>PHISHING INDICATORS</span><span class="score {{ result.level }}">{{ result.score }}/100</span></div>
+          <div class="meter"><div class="meter-fill {{ result.level }}" style="width:{{ result.score }}%"></div></div>
+          <p class="score-caption">Heuristic risk score <span>Higher = more warning signs</span></p>
+          <div class="checks">
+            {% for kind, message in result.checks %}
+            <div class="check"><span class="{{ kind }}">{{ "✓" if kind == "good" else "!" }}</span><p>{{ message }}</p></div>
+            {% endfor %}
+          </div>
+        </article>
+      </div>
+      <p class="disclaimer">This is a basic heuristic check, not a guarantee that a site is safe. A low score does not mean a link is trustworthy.</p>
+    </section>
+    {% endif %}
+    <section class="how">
+      <div class="eyebrow">BUILT FOR SAFER BROWSING</div>
+      <div class="how-grid">
+        <div><b>01</b><h3>Paste a URL</h3><p>Submit a link you want to inspect.</p></div>
+        <div><b>02</b><h3>Inspect metadata</h3><p>View the title, description and destination domain.</p></div>
+        <div><b>03</b><h3>Review warnings</h3><p>See common URL risk signals before deciding what to do.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>LINKPEEK <span>·</span> A student cybersecurity project. Preview safely. Think before you click.</footer>
+</body></html>
