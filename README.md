@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LinkPeek — Safe URL Preview
 
 A Flask student project that previews public webpage metadata and checks a URL for common phishing indicators.
@@ -43,3 +44,7 @@ git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/LinkPeek.git
 git push -u origin main
 ```
+=======
+# LinkPeek
+LinkPeek is a cybersecurity web application that previews URLs safely and detects potential phishing links using URL analysis, HTTPS checks, and suspicious pattern detection.
+>>>>>>> 76d775d8dcc085ba2e515890fb41421bbb02eb48
